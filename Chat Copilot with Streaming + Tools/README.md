@@ -68,3 +68,8 @@ Frontend URL: shown by Vite (usually `http://localhost:5173`)
 1. Frontend sends `POST /chat` with user message.
 2. Backend streams SSE events (`token`, `status`, `tool_log`, `metadata`).
 3. Frontend renders streamed tokens live and updates right-side tool/audit panel.
+
+## Reference Video
+
+![Video1](./videos/1.mp4)
+![Video2](./videos/2.mp4)

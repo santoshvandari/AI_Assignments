@@ -31,3 +31,21 @@
 2026-03-07 19:33:03 | INFO | [6336d405] New Query: who am i?
 2026-03-07 19:33:09 | INFO | [742115cc] New Query: guess?
 2026-03-07 19:33:20 | INFO | [28bde98e] New Query: Guess me who am I?
+2026-03-07 19:59:15 | INFO | [69f46abb] New Query: Hi!! What can you do to me?
+2026-03-07 19:59:24 | INFO | [f76022ac] New Query: Tell me about he company policies?
+2026-03-07 19:59:26 | INFO | [f76022ac] Calling Tool: local_search
+2026-03-07 19:59:42 | INFO | [3727d491] New Query: Calculate this: 
+2+356+2525+/25+54*255
+2026-03-07 19:59:43 | INFO | [3727d491] Calling Tool: calculator
+2026-03-07 19:59:59 | INFO | [52f5a982] New Query: Capital City of Nepal
+2026-03-07 20:00:59 | INFO | [d422c6d5] New Query: Hi!! What are the things you can do?
+2026-03-07 20:01:08 | INFO | [ad00f668] New Query: Tell me something about your company?
+2026-03-07 20:01:09 | INFO | [ad00f668] Calling Tool: local_search
+2026-03-07 20:01:19 | INFO | [13cdc0c7] New Query: Tell me about company policies?
+2026-03-07 20:01:20 | INFO | [13cdc0c7] Calling Tool: local_search
+2026-03-07 20:01:29 | INFO | [17b46ae6] New Query: USed tools in company
+2026-03-07 20:01:30 | INFO | [17b46ae6] Calling Tool: local_search
+2026-03-07 20:01:39 | INFO | [81e1e97f] New Query: Capital City of Nepal
+2026-03-07 20:02:16 | INFO | [41ffae54] New Query: Calculate: 
+2+3+68+/45*452-45
+2026-03-07 20:02:17 | INFO | [41ffae54] Calling Tool: calculator

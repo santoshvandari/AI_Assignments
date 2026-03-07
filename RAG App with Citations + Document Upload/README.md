@@ -86,9 +86,6 @@ The application will be available at `http://localhost:3000`
 4. **View Citations**: Answers include clickable citations showing source documents and relevant chunks
 5. **Delete Documents**: Remove documents you no longer need
 
-## API Endpoints
+## Reference Video
 
-- `POST /upload` - Upload a document for indexing
-- `POST /ask` - Ask a question and get an answer with citations
-- `GET /documents` - List all uploaded documents
-- `DELETE /documents/{doc_id}` - Delete a specific document
+![Video](./rag.mp4)
