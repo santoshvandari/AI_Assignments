@@ -1,0 +1,10 @@
+2026-03-07 11:02:22 | INFO | [78a2f183] New Query: Hi
+2026-03-07 11:02:22 | INFO | KIND : on_chain_start
+2026-03-07 11:02:22 | INFO | KIND : on_chain_start
+2026-03-07 11:02:22 | INFO | KIND : on_chat_model_start
+2026-03-07 11:30:52 | INFO | [9e2a022d] New Query: does our database has some company information
+2026-03-07 11:30:57 | INFO | [9e2a022d] Calling Tool: local_search
+2026-03-07 11:37:43 | INFO | [71986333] New Query: hi 
+2026-03-07 11:37:49 | INFO | [1d502517] New Query: how are you?
+2026-03-07 11:38:04 | INFO | [1a0348fd] New Query: sum of 2+9+36
+2026-03-07 11:38:05 | INFO | [1a0348fd] Calling Tool: calculator

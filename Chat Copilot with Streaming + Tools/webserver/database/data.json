@@ -1,0 +1,17 @@
+{
+  "company_info": {
+    "name": "TechFlow Solutions",
+    "ceo": "Dr. Aris Thorne",
+    "founded": 2022,
+    "location": "Remote / San Francisco"
+  },
+  "policies": {
+    "remote_work": "Employees can work from anywhere. We provide a $500 home-office stipend.",
+    "vacation": "Unlimited PTO with a mandatory 2-week minimum per year.",
+    "probation": "New hires have a 90-day introductory period."
+  },
+  "tools_access": {
+    "slack": "Internal communication is handled via Slack.",
+    "github": "All code must be pushed to the company Enterprise GitHub organization."
+  }
+}
