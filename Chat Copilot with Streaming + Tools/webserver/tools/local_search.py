@@ -1,5 +1,6 @@
 from langchain.tools import tool
 import json
+import re
 from pathlib import Path
 from config import logger
 
@@ -19,18 +20,38 @@ def local_search(query: str) -> str:
         with DATA_PATH.open("r", encoding="utf-8") as f:
             data = json.load(f)
 
-        query = query.lower()
+        normalized_query = query.strip().lower()
+        query_tokens = [token for token in re.findall(r"[a-z0-9_]+", normalized_query) if len(token) > 2]
+
+        company_intent = (
+            "company" in normalized_query
+            and any(word in normalized_query for word in ["info", "information", "about", "details", "overview"])
+        )
+        if company_intent and isinstance(data.get("company_info"), dict):
+            company_lines = [f"{key}: {value}" for key, value in data["company_info"].items()]
+            return "Company information:\n" + "\n".join(company_lines)
+
+        flattened_entries: list[tuple[str, str]] = []
+
+        def flatten_dict(d: dict, parent_key: str = "") -> None:
+            for key, value in d.items():
+                composed_key = f"{parent_key}.{key}" if parent_key else key
+                if isinstance(value, dict):
+                    flatten_dict(value, composed_key)
+                else:
+                    flattened_entries.append((composed_key, str(value)))
+
+        flatten_dict(data)
+
         results = []
+        for key, value in flattened_entries:
+            haystack = f"{key} {value}".lower()
+            full_query_match = normalized_query and normalized_query in haystack
+            token_match = bool(query_tokens) and any(token in haystack for token in query_tokens)
 
-        # Simple recursive search through the JSON values
-        def search_dict(d):
-            for k, v in d.items():
-                if isinstance(v, dict):
-                    search_dict(v)
-                elif isinstance(v, str) and query in v.lower() or query in k.lower():
-                    results.append(f"{k}: {v}")
-
-        search_dict(data)
+            if full_query_match or token_match:
+                display_key = key.split(".")[-1]
+                results.append(f"{display_key}: {value}")
 
         if not results:
             return "No matching information found in local documents."

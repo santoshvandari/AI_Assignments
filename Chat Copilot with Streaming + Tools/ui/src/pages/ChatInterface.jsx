@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import MessagesArea from "../components/MessagesArea";
 import SidePanel from "../components/SidePanel";
 import UserInput from "../components/UserInput";
-import { chatEndpoint } from "../api/base";
+import { streamChatResponse } from "../api/base";
 
 const createMessage = (role, content) => ({
 	id: `${role}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
@@ -59,53 +59,9 @@ const ChatInterface = () => {
 		setMessages((previous) => [...previous, assistantMessage]);
 
 		try {
-			const response = await fetch(chatEndpoint, {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ message: text }),
-			});
-
-			if (!response.ok || !response.body) {
-				throw new Error(`Request failed with status ${response.status}`);
-			}
-
-			const reader = response.body.getReader();
-			const decoder = new TextDecoder("utf-8");
-			let buffer = "";
-
-			while (true) {
-				const { value, done } = await reader.read();
-				if (done) {
-					break;
-				}
-
-				buffer += decoder.decode(value, { stream: true });
-				const events = buffer.split("\n\n");
-				buffer = events.pop() || "";
-
-				for (const eventBlock of events) {
-					const dataLine = eventBlock
-						.split("\n")
-						.find((line) => line.startsWith("data:"));
-
-					if (!dataLine) {
-						continue;
-					}
-
-					const rawPayload = dataLine.replace(/^data:\s*/, "");
-					if (!rawPayload) {
-						continue;
-					}
-
-					let payload;
-					try {
-						payload = JSON.parse(rawPayload);
-					} catch {
-						continue;
-					}
-
+			await streamChatResponse({
+				message: text,
+				onEvent: (payload) => {
 					if (payload.type === "token") {
 						setMessages((previous) =>
 							previous.map((message) =>
@@ -128,8 +84,8 @@ const ChatInterface = () => {
 					} else if (payload.type === "metadata") {
 						setLatency(payload.latency || "--");
 					}
-				}
-			}
+				},
+			});
 		} catch (error) {
 			const fallbackText = "Unable to reach backend. Please try again.";
 			setMessages((previous) =>
