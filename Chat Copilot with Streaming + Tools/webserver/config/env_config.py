@@ -29,20 +29,6 @@ def get_required_env(key: str) -> str:
     return value
 
 
-def get_optional_env(key: str, default: str) -> str:
-    """
-    Get an optional environment variable with a default value.
-
-    Args:
-        key: The environment variable name
-        default: Default value if not set
-
-    Returns:
-        The environment variable value or default
-    """
-    return os.getenv(key, default)
-
-
 class Settings:
     """Application settings loaded from environment variables."""
 
