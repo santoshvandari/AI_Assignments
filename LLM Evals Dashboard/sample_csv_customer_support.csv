@@ -1,0 +1,9 @@
+prompt,expected_output
+I want to return my order. What is your policy?,30-day return policy
+My package arrived damaged. What should I do?,contact support with photos
+Can I change my shipping address after ordering?,before shipment
+Do you offer refunds for digital products?,non-refundable
+How long does shipping take?,3-5 business days
+Where can I track my order?,tracking link
+I was charged twice. Please help.,refund duplicate charge
+Do you provide phone support?,email and chat support
