@@ -41,7 +41,7 @@ async def upload_document(file: UploadFile = File(...)):
             "chunks": num_chunks,
         }
     except Exception as e:
-        logger.error(f"Error processing file {file.filename}: {str(e)}")
+        logger.exception(f"Error processing file {file.filename}: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Internal Server Error",
